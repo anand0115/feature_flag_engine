@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_22_092009) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_22_121334) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -27,7 +27,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_22_092009) do
     t.boolean "enabled"
     t.bigint "feature_flag_id", null: false
     t.string "level"
-    t.integer "level_id"
+    t.string "level_id"
     t.datetime "updated_at", null: false
     t.index ["feature_flag_id"], name: "index_feature_overrides_on_feature_flag_id"
   end

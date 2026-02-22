@@ -1,10 +1,10 @@
 class FeatureFlag < ApplicationRecord
   has_many :feature_overrides, dependent: :destroy
+
 	after_commit :clear_cache
 	
   validates :name, presence: true,
                    uniqueness: { case_sensitive: false }
-
   validates :global_enabled, inclusion: { in: [true, false] }
 
 	private

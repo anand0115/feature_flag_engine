@@ -1,6 +1,5 @@
 class FeatureOverride < ApplicationRecord
   belongs_to :feature_flag
-  after_commit :clear_feature_cache
 
   enum :level, {
     user: "user",
@@ -8,6 +7,8 @@ class FeatureOverride < ApplicationRecord
     region: "region"
   }, prefix: true
 
+  after_commit :clear_feature_cache
+  
   validates :level, presence: true
   validates :level_id, presence: true
   validates :enabled, inclusion: { in: [true, false] }
